@@ -14,22 +14,16 @@
 </template>
 
 <script setup>
-// Убрали ручной импорт EventCard, Nuxt сам его найдет
+
+import { EventCard } from "#components"
 const list = ref([]);
-const config = useRuntimeConfig();
 
-// Формируем путь с учетом baseURL (/nuxt-lenny-art/)
-const base = config.app.baseURL || '/';
-// Убираем возможные двойные слэши
-const jsonUrl = `${base}json/events.json`.replace(/([^:]\/)\/+/g, "$1");
+  const URL = "/json/events.json";
 
-const { data } = await useAsyncData('upcoming-events', () => {
-  return $fetch(jsonUrl);
-});
-
-if (data.value) {
-  list.value = data.value;
-}
+  const { data } = await useAsyncData(`upcoming`, () => {
+    return $fetch(URL);
+  });
+  if (data?.value) list.value = data.value;
 </script>
 
 <style lang="less">
